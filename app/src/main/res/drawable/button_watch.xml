@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Focused (remote cursor on it): brighter red with a thick white ring, impossible to miss -->
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/red_focused" />
+            <stroke
+                android:width="8dp"
+                android:color="@color/white" />
+            <corners android:radius="28dp" />
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/red" />
+            <stroke
+                android:width="8dp"
+                android:color="@color/white" />
+            <corners android:radius="28dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/red" />
+            <corners android:radius="28dp" />
+        </shape>
+    </item>
+</selector>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">News18 Bihar Jharkhand Live</string>
+    <string name="brand_news18">NEWS18</string>
+    <string name="brand_region">BIHAR JHARKHAND</string>
+    <string name="watch_live_tv">WATCH LIVE TV</string>
+    <string name="watch_hindi">लाइव टीवी देखें</string>
+    <string name="checking">CHECKING</string>
+</resources>

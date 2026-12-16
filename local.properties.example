@@ -1,0 +1,6 @@
+# Copy to local.properties (git-ignored) for LOCAL builds only. Never commit the real file.
+news18.yt.api.key=PASTE_YOUR_YOUTUBE_DATA_API_KEY_HERE
+# Optional hardening: pin the exact channel id (UC...) so any other channel is refused
+# news18.channel.id=
+# Optional: set to false only if real live streams are wrongly rejected (see README, "Premiere guard")
+# news18.strict.duration=true

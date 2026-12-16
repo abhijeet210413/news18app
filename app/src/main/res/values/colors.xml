@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="navy">#0A1128</color>
+    <color name="navy_light">#142048</color>
+    <color name="white">#FFFFFF</color>
+    <color name="red">#D91E26</color>
+    <color name="red_focused">#FF2D37</color>
+    <color name="live_red">#FF3B3B</color>
+    <color name="checking_amber">#FFB020</color>
+    <color name="off_grey">#8791AD</color>
+    <color name="soft_text">#B8C4E0</color>
+</resources>

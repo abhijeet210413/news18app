@@ -1,0 +1,87 @@
+plugins {
+    id 'com.android.application'
+}
+
+// ---------------------------------------------------------------------------------------------
+// Configuration is injected at build time and is NOT stored in the repository:
+//   YouTube API key : env NEWS18_YT_API_KEY   or  local.properties -> news18.yt.api.key
+//   Release signing : env KEYSTORE_PATH, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD
+// See README.md.
+// ---------------------------------------------------------------------------------------------
+def localProps = new Properties()
+def localFile = rootProject.file('local.properties')
+if (localFile.exists()) {
+    localFile.withInputStream { localProps.load(it) }
+}
+
+def cfg = { String envName, String propName, String fallback ->
+    def v = System.getenv(envName)
+    if (v == null || v.trim().isEmpty()) v = localProps.getProperty(propName)
+    if (v == null || v.trim().isEmpty()) v = fallback
+    return v.trim()
+}
+
+// API keys are [A-Za-z0-9_-]; strip anything else so it can never break the generated source.
+def apiKey = cfg('NEWS18_YT_API_KEY', 'news18.yt.api.key', '').replaceAll('[^A-Za-z0-9_\\-]', '')
+def channelHandle = cfg('NEWS18_CHANNEL_HANDLE', 'news18.channel.handle', '@news18biharjharkhand').replaceAll('[^A-Za-z0-9_.@\\-]', '')
+def expectedChannelId = cfg('NEWS18_CHANNEL_ID', 'news18.channel.id', '').replaceAll('[^A-Za-z0-9_\\-]', '')
+def strictDuration = cfg('NEWS18_STRICT_DURATION', 'news18.strict.duration', 'true').toBoolean()
+
+android {
+    namespace 'com.example.news18tv'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.example.news18tv'
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+
+        buildConfigField 'String', 'YT_API_KEY', "\"${apiKey}\""
+        buildConfigField 'String', 'CHANNEL_HANDLE', "\"${channelHandle}\""
+        buildConfigField 'String', 'EXPECTED_CHANNEL_ID', "\"${expectedChannelId}\""
+        buildConfigField 'boolean', 'STRICT_DURATION', "${strictDuration}"
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    signingConfigs {
+        release {
+            def ks = System.getenv('KEYSTORE_PATH')
+            if (ks != null && !ks.isEmpty()) {
+                storeFile file(ks)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Real release key when provided, otherwise the debug key so the APK is still installable.
+            def ks = System.getenv('KEYSTORE_PATH')
+            signingConfig = (ks != null && !ks.isEmpty()) ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    implementation 'com.google.code.gson:gson:2.10.1'
+
+    testImplementation 'junit:junit:4.13.2'
+}
